@@ -1,7 +1,6 @@
-import { Account } from "node-appwrite";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { appwriteConfig, createAppwriteClient } from "@/lib/appwrite";
+import { appwriteConfig, createSessionFromToken } from "@/lib/appwrite";
 
 const STATE_COOKIE = "appwrite_oauth_state";
 
@@ -28,8 +27,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const account = new Account(createAppwriteClient());
-    const session = await account.createSession({ tokenId, secret });
+    const session = await createSessionFromToken(tokenId, secret);
 
     const expiresAt = new Date(session.expire).getTime();
     const maxAge = Number.isFinite(expiresAt)
